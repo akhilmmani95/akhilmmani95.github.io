@@ -1,403 +1,572 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akhil M Mani | Senior XR & AI Engineer</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <style>
-        /* Custom styles for the futuristic look */
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600;700&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d1117; /* Dark GitHub background */
-            color: #c9d1d9; /* Light gray text */
-            overflow-x: hidden; /* Prevent horizontal scroll */
-        }
-        
-        .futuristic-font {
-            font-family: 'Orbitron', sans-serif;
-            letter-spacing: 0.1em;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Akhil M Mani — Game & Unity XR Developer with 5+ years of experience shipping mobile games, VR training simulations, AR apps, and multiplayer 3D worlds.">
+  <title>Akhil M Mani | Game &amp; Unity XR Developer</title>
 
-        /* Styling the canvas to be the background */
-        #three-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0; /* Behind all content */
-            pointer-events: none; /* Ignore mouse events for interaction */
-            opacity: 0.3; /* Subtle background opacity */
-        }
-        
-        /* Ensure content is layered above the canvas */
-        .content-layer {
-            position: relative;
-            z-index: 10;
-            /* Add padding only to prevent header overlap, no extra padding needed for HUD */
-            padding-top: 100px; 
-        }
-
-        /* Neon blue accent color */
-        .neon-text {
-            color: #00ffff; /* Cyan */
-            text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
-        }
-        
-        .neon-border {
-            border-color: #00ffff;
-            box-shadow: 0 0 5px #00ffff;
-        }
-        
-        /* Project Card Hover Effect - System Highlight */
-        .project-card:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-            border-color: #00ffff;
-            transition: all 0.3s ease-in-out;
-        }
-        
-        /* Engine Logo styles */
-        .engine-logo {
-            width: 20px;
-            height: 20px;
-            margin-left: 8px;
-            vertical-align: middle;
-            display: inline-block;
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Subtle ambient 3D particle canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
 
-    <!-- Three.js Background Container -->
-    <div id="three-container"></div>
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Akhil M Mani Home">
+        <span class="brand-mark">AM</span>
+        <span class="brand-text">
+          <strong>Akhil M Mani</strong>
+          <small>Game &amp; Unity XR Developer</small>
+        </span>
+      </a>
 
-    <!-- Main Content Layer (All UI Elements) -->
-    <div class="content-layer min-h-screen">
-        
-        <!-- Header / Navigation (Consolidated Style) -->
-        <header class="bg-gray-900 bg-opacity-90 backdrop-blur-md fixed top-0 left-0 w-full z-50 shadow-2xl border-b border-cyan-800/50">
-            <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row justify-between items-center">
-                <div class="flex items-center space-x-4 mb-2 md:mb-0">
-                    <div class="text-3xl font-bold futuristic-font tracking-widest neon-text">
-                        AKHIL M MANI
-                    </div>
-                    <span class="hidden sm:inline-block text-xs text-gray-400 border-l border-gray-600 pl-4">
-                        Senior XR & AI Engineer
-                    </span>
-                </div>
-                <div class="flex space-x-6 text-sm futuristic-font">
-                    <a href="#projects" class="hover:neon-text transition duration-200">/PROJECTS</a>
-                    <a href="#skills" class="hover:neon-text transition duration-200">/SKILLS</a>
-                    <a href="#contact" class="hover:neon-text transition duration-200">/CONTACT</a>
-                </div>
-            </nav>
-        </header>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-        <!-- 1. Hero Section (Digital Command) -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-40 text-center relative overflow-hidden">
-            <h1 class="text-5xl sm:text-7xl font-extrabold futuristic-font mb-4 leading-tight">
-                <span class="text-gray-200">BUILDING</span> 
-                <span class="neon-text block sm:inline">REAL-TIME 3D</span>
-            </h1>
-            <p class="text-xl sm:text-2xl mb-12 font-light text-gray-400 max-w-4xl mx-auto">
-                <strong>5+ years of expertise</strong> in AR, VR, and MR platforms, specializing in industrial IoT, AI integration, and complex enterprise simulations.
-            </p>
-            <a href="#projects" class="inline-flex items-center justify-center px-10 py-4 border-2 futuristic-font border-neon-border text-lg font-medium rounded-lg text-white bg-transparent hover:bg-cyan-700/30 transition duration-300 transform hover:scale-105 shadow-lg neon-border">
-                EXPLORE PROJECTS &rarr;
-            </a>
-            
-        </section>
-
-        <!-- 2. Projects Section (Mission Logs) -->
-        <section id="projects" class="py-20 bg-gray-900/90 border-t border-b border-gray-700/50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold futuristic-font mb-12 text-center neon-text">
-                    :: PROJECTS / MISSION LOGS ::
-                </h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    
-                    <!-- Engine Logos (Inline SVG) -->
-                    <script>
-                        const unityLogo = `<svg class="engine-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 0L87.5 25V75L50 100L12.5 75V25L50 0Z" fill="#FFFFFF"/><path d="M50 63.8824L65.625 55.8824V39.8824L50 31.8824L34.375 39.8824V55.8824L50 63.8824Z" fill="#FF8800"/><path d="M12.5 25L50 50L87.5 25L50 0L12.5 25ZM50 75L12.5 50V75L50 100L87.5 75V50L50 75Z" fill="#3D3D3D"/><path d="M50 100L12.5 75V25L50 50V100ZM50 50L87.5 25V75L50 100V50Z" fill="#F0F0F0"/></svg>`;
-                        const unrealLogo = `<svg class="engine-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 0L0 6V18L12 24L24 18V6L12 0ZM12 4.14L18.86 7.62V16.38L12 19.86L5.14 16.38V7.62L12 4.14ZM12 12L18.86 8.52L12 5.04L5.14 8.52L12 12Z" fill="#FFFFFF"/><path d="M12 12L18.86 8.52L12 5.04L5.14 8.52L12 12Z" fill="#777777"/></svg>`;
-                    </script>
-
-                    <!-- Project Card 1: IOT AR -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            IOT AR (Industrial AR) <span class="text-orange-500" id="logo-1"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Developed a leading industrial AR app for real-time sensor data visualization (temperature, pressure) overlaid onto physical machinery via plane detection. Managed the AWS/MQTT backend and admin dashboard.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Lead Unity Developer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#AR</span>
-                            <span class="bg-purple-700/50 text-white px-2 py-0.5 rounded-full">#IoT</span>
-                            <span class="bg-orange-700/50 text-white px-2 py-0.5 rounded-full">#AWS/MQTT</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#DigitalTwin</span>
-                        </div>
-                        <a href="http://www.iot-ar.com" target="_blank" class="text-cyan-400 hover:underline transition">View Case Study &rarr;</a>
-                    </div>
-                    
-                    <!-- Project Card 2: MR Surgery Companion -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            MR Surgery Companion <span class="text-orange-500" id="logo-2"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Built a cross-platform MR application for surgeons, providing real-time data and visualization during procedures using XR SDKs and secure, low-latency video streaming.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Lead Unity Developer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#MR</span>
-                            <span class="bg-pink-700/50 text-white px-2 py-0.5 rounded-full">#VisionPro</span>
-                            <span class="bg-red-700/50/50 text-white px-2 py-0.5 rounded-full">#HoloLens2</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Healthcare</span>
-                        </div>
-                        <a href="#" target="_blank" class="text-cyan-400 hover:underline transition">View Demo Video (YouTube) &rarr;</a>
-                    </div>
-                    
-                    <!-- Project Card 3: INARA (AI Fashion Show) -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            INARA (AI Fashion Show) <span class="text-orange-500" id="logo-3"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Pioneered a real-time AI avatar system using Unity Barracuda to interpret Intel RealSense body tracking data, driving virtual models for the world's first AI-powered fashion show.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Lead Unity Developer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#AI/ML</span>
-                            <span class="bg-green-700/50 text-white px-2 py-0.5 rounded-full">#AvatarSystem</span>
-                            <span class="bg-orange-700/50 text-white px-2 py-0.5 rounded-full">#Barracuda</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#RealSense</span>
-                        </div>
-                        <a href="#" target="_blank" class="text-cyan-400 hover:underline transition">View Demo Video (YouTube) &rarr;</a>
-                    </div>
-                    
-                    <!-- Project Card 4: Medical VR Training -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            Medical VR Training <span class="text-orange-500" id="logo-4"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Developed a high-fidelity surgical simulation using HDRP for realism, integrating haptic feedback gloves (SenseGloves) for realistic procedural guidance and feel.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> AR VR Developer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#VR</span>
-                            <span class="bg-pink-700/50 text-white px-2 py-0.5 rounded-full">#Haptics</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#HDRP</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Simulation</span>
-                        </div>
-                        <a href="#" class="text-cyan-400 hover:underline transition">Explore Details &rarr;</a>
-                    </div>
-
-                    <!-- Project Card 5: Training Metaverse -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            Training Metaverse <span class="text-orange-500" id="logo-5"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Created a cross-platform (Hololens 2, Quest 2) multiplayer virtual classroom system, implementing Photon Engine for VOIP, RPCs, and state synchronization.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Junior Unity Engineer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#Multiplayer</span>
-                            <span class="bg-green-700/50 text-white px-2 py-0.5 rounded-full">#MRTK</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Education</span>
-                        </div>
-                        <a href="#" class="text-cyan-400 hover:underline transition">Explore Details &rarr;</a>
-                    </div>
-                    
-                    <!-- Project Card 6: LIDAR Mine Digital Twin -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            LIDAR Mine Digital Twin <span class="text-orange-500" id="logo-6"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Developed a digital twin of a mine for real-time monitoring and safety, visualizing LiDAR sensor data (point clouds, people tracing) on a Windows platform.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Junior Unity Engineer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#DigitalTwin</span>
-                            <span class="bg-purple-700/50 text-white px-2 py-0.5 rounded-full">#LiDAR</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#RealTime</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Industrial</span>
-                        </div>
-                        <a href="#" class="text-cyan-400 hover:underline transition">View Demo &rarr;</a>
-                    </div>
-
-                    <!-- Project Card 7: Digital Twin - Blower -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            Digital Twin - Blower <span class="text-orange-500" id="logo-7"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Created a virtual representation of physical blower equipment, integrating data from embedded engineers to provide real-time remote control and monitoring via MRTK on HoloLens 2.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Junior Unity Engineer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#HoloLens2</span>
-                            <span class="bg-purple-700/50 text-white px-2 py-0.5 rounded-full">#DigitalTwin</span>
-                            <span class="bg-orange-700/50 text-white px-2 py-0.5 rounded-full">#MRTK</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#IoT Control</span>
-                        </div>
-                        <a href="#" class="text-cyan-400 hover:underline transition">View POC &rarr;</a>
-                    </div>
-
-                    <!-- Project Card 8: Virtual Tryon POC -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            Virtual Tryon POC <span class="text-orange-500" id="logo-8"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Developed proof-of-concept virtual tryon applications for footwear and jewelry, focusing on realistic rendering, scaling, and camera integration for AR-driven retail experiences.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Senior Engineer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#AR</span>
-                            <span class="bg-pink-700/50 text-white px-2 py-0.5 rounded-full">#RetailTech</span>
-                            <span class="bg-red-700/50/50 text-white px-2 py-0.5 rounded-full">#ARFoundation</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Rendering</span>
-                        </div>
-                        <a href="#" class="text-cyan-400 hover:underline transition">View Demo &rarr;</a>
-                    </div>
-                    
-                    <!-- Project Card 9: Daynext Live (Virtual Office) -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            Daynext Live (Virtual Office) <span class="text-orange-500" id="logo-9"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Developed a virtual office platform featuring 3D avatars, implementing Photon Multiplayer and Agora Engine for real-time voice and character synchronization (Ready Player Me integration).</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> Unity Developer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-cyan-700/50 text-white px-2 py-0.5 rounded-full">#Multiplayer</span>
-                            <span class="bg-green-700/50 text-white px-2 py-0.5 rounded-full">#Photon</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Avatar</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#VirtualWorld</span>
-                        </div>
-                        <a href="https://daynextstudios.com/" target="_blank" class="text-cyan-400 hover:underline transition">View Website &rarr;</a>
-                    </div>
-                    
-                    <!-- Project Card 10: Private Metaverse (Unreal Placeholder) -->
-                    <div class="project-card bg-gray-800 p-6 rounded-xl border border-gray-700/80 cursor-pointer">
-                        <h3 class="text-2xl font-bold mb-2 futuristic-font flex items-center">
-                            Private Metaverse (VR) <span class="text-white" id="logo-10"></span>
-                        </h3>
-                        <p class="text-sm text-gray-400 mb-2"><strong>Summary:</strong> Created a secure VR collaboration space for enterprise clients on Quest 2, implementing robust avatar systems and user permission layers for private virtual meetings.</p>
-                        <p class="text-sm text-gray-300 mb-4"><strong>Role:</strong> AR VR Developer</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-4">
-                            <span class="bg-yellow-700/50 text-white px-2 py-0.5 rounded-full">#Enterprise VR</span>
-                            <span class="bg-green-700/50 text-white px-2 py-0.5 rounded-full">#Security</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Quest2</span>
-                            <span class="bg-gray-700/50 text-white px-2 py-0.5 rounded-full">#Collaboration</span>
-                        </div>
-                        <a href="#" class="text-cyan-400 hover:underline transition">Explore Details &rarr;</a>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. Skills Section (Technical Matrix) -->
-        <section id="skills" class="py-20">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold futuristic-font mb-12 text-center neon-text">
-                    :: SKILLS / TECH MATRIX ::
-                </h2>
-
-                <div class="space-y-8">
-                    <!-- Category: Unity/XR Core -->
-                    <div class="p-6 rounded-xl border-l-4 border-cyan-500 bg-gray-800/50">
-                        <h3 class="text-xl font-semibold futuristic-font mb-4 text-cyan-400">XR & Core Development</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-3 py-1 bg-cyan-900/50 rounded-md text-sm">Unity 3D</span>
-                            <span class="px-3 py-1 bg-cyan-900/50 rounded-md text-sm">C#</span>
-                            <span class="px-3 py-1 bg-cyan-900/50 rounded-md text-sm">XR Interaction Toolkit</span>
-                            <span class="px-3 py-1 bg-cyan-900/50 rounded-md text-sm">MRTK</span>
-                            <span class="px-3 py-1 bg-cyan-900/50 rounded-md text-sm">AR Foundation</span>
-                            <span class="px-3 py-1 bg-cyan-900/50 rounded-md text-sm">HDRP / URP</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Category: Platforms & Devices -->
-                    <div class="p-6 rounded-xl border-l-4 border-pink-500 bg-gray-800/50">
-                        <h3 class="text-xl font-semibold futuristic-font mb-4 text-pink-400">Platforms & Devices</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-3 py-1 bg-pink-900/50 rounded-md text-sm">Apple Vision Pro</span>
-                            <span class="px-3 py-1 bg-pink-900/50 rounded-md text-sm">Meta Quest</span>
-                            <span class="px-3 py-1 bg-pink-900/50 rounded-md text-sm">HoloLens</span>
-                            <span class="px-3 py-1 bg-pink-900/50 rounded-md text-sm">Pico Neo</span>
-                            <span class="px-3 py-1 bg-pink-900/50 rounded-md text-sm">Android / iOS</span>
-                        </div>
-                    </div>
-
-                    <!-- Category: AI/ML & Backend -->
-                    <div class="p-6 rounded-xl border-l-4 border-green-500 bg-gray-800/50">
-                        <h3 class="text-xl font-semibold futuristic-font mb-4 text-green-400">AI/ML, Backend & Tools</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-3 py-1 bg-green-900/50 rounded-md text-sm">Unity Barracuda</span>
-                            <span class="px-3 py-1 bg-green-900/50 rounded-md text-sm">TensorFlow Lite</span>
-                            <span class="px-3 py-1 bg-green-900/50 rounded-md text-sm">Photon Engine</span>
-                            <span class="px-3 py-1 bg-green-900/50 rounded-md text-sm">AWS / Firebase</span>
-                            <span class="px-3 py-1 bg-green-900/50 rounded-md text-sm">Moralis / IoT (MQTT)</span>
-                            <span class="px-3 py-1 bg-green-900/50 rounded-md text-sm">Intel RealSense</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Contact Section (System Comms) -->
-        <section id="contact" class="py-20 bg-gray-900/90 border-t border-gray-700/50">
-            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-4xl font-bold futuristic-font mb-6 neon-text">
-                    :: COMMENCE CONNECTION ::
-                </h2>
-                <p class="mb-8 text-lg text-gray-400">
-                    Ready to build the next generation of immersive experiences? Get in touch.
-                </p>
-                <a href="mailto:akhilmmani2011@gmail.com" class="inline-flex items-center justify-center px-10 py-4 border-2 futuristic-font border-neon-border text-lg font-medium rounded-lg text-white bg-transparent hover:bg-cyan-700/30 transition duration-300 transform hover:scale-105 shadow-lg neon-border">
-                    <span class="mr-2">EMAIL:</span> akhilmmani2011@gmail.com
-                </a>
-                <div class="mt-4 text-sm text-gray-500">
-                    <a href="https://linkedin.com/in/akhilmmani" target="_blank" class="hover:neon-text transition">LinkedIn: @akhilmmani</a> | <a href="tel:+919895173106" class="hover:neon-text transition">Phone: +91 98951 73106</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-8 bg-gray-900 border-t border-gray-700/50 mt-10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-500 futuristic-font">
-                // DATA_PORTFOLIO_V5.1 // AKHIL M MANI // XR COMMAND CENTER //
-            </div>
-        </footer>
-
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- JavaScript for Three.js Background (Static Animation) -->
-    <script>
-        window.onload = function() {
-            // Inject Logos into the project titles
-            document.getElementById('logo-1').innerHTML = unityLogo;
-            document.getElementById('logo-2').innerHTML = unityLogo;
-            document.getElementById('logo-3').innerHTML = unityLogo;
-            document.getElementById('logo-4').innerHTML = unityLogo;
-            document.getElementById('logo-5').innerHTML = unityLogo;
-            document.getElementById('logo-6').innerHTML = unityLogo;
-            document.getElementById('logo-7').innerHTML = unityLogo;
-            document.getElementById('logo-8').innerHTML = unityLogo;
-            document.getElementById('logo-9').innerHTML = unityLogo;
-            document.getElementById('logo-10').innerHTML = unrealLogo; // Placeholder for non-Unity project
+  <main>
+    <!-- Hero / Studio Viewport -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span>
+            <span>GAME &amp; UNITY XR DEVELOPER &bull; 5+ YEARS EXPERIENCE</span>
+          </div>
 
-            // --- Three.js Setup: Creating the Static Particle Field ---
+          <h1 class="hero-title">
+            Architecting <span class="accent-gradient">Real-Time Games</span> &amp; Spatial 3D Worlds.
+          </h1>
 
-            const container = document.getElementById('three-container');
-            let scene, camera, renderer, points, geometry, material;
-            
-            // Configuration for the static field
-            const pointCount = 10000;
-            const fieldSize = 400; // Larger field size for subtle background
-            
-            // Initialization
-            function init() {
-                scene = new THREE.Scene();
-                // We use a lower FOV (60) for a less distorted view
-                camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-                camera.position.z = 200; // Place camera away from the center
-                
-                renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true
+          <p class="hero-summary">
+            Game &amp; Unity Developer with 5+ years of hands-on experience designing, architecting, and shipping games and interactive 3D applications across mobile, PC, VR, and AR platforms. Strong command of C#, OOP &amp; SOLID patterns, memory management (stack vs. heap), real-time rendering (URP/HDRP), multiplayer networking, and frame-rate optimization (60&ndash;72+ FPS).
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#experience" class="btn btn-secondary">Work History</a>
+            <button type="button" class="btn btn-ghost" id="copy-email-hero" data-email="akhilmmani2011@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span>Kochi, Kerala</span>
+            <span>&bull;</span>
+            <a href="mailto:akhilmmani2011@gmail.com">akhilmmani2011@gmail.com</a>
+            <span>&bull;</span>
+            <a href="tel:+919895173106">+91 98951 73106</a>
+            <span>&bull;</span>
+            <a href="https://linkedin.com/in/akhilmmani" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Engine Viewport Widget -->
+        <div class="viewport-card">
+          <div class="viewport-chrome">
+            <div class="viewport-title">
+              <span class="badge-dot"></span>
+              <span>SCENE_VIEWPORT // UNITY_XR_RUNTIME</span>
+            </div>
+            <div class="viewport-controls">
+              <button type="button" class="chip-btn is-active" id="toggle-wireframe" aria-pressed="true">Wireframe</button>
+              <button type="button" class="chip-btn" id="reset-camera">Reset</button>
+            </div>
+          </div>
+
+          <div class="viewport-stage" id="hero-viewport" aria-label="Interactive 3D mesh preview">
+            <div class="viewport-hud top-left">
+              <span class="hud-label">TARGET</span>
+              <span class="hud-val" id="fps-readout">60&ndash;72+ FPS</span>
+            </div>
+            <div class="viewport-hud top-right">
+              <span class="hud-label">PIPELINE</span>
+              <span class="hud-val">URP / HDRP</span>
+            </div>
+            <div class="viewport-hud bottom-left">
+              <span class="hud-label">INPUT</span>
+              <span class="hud-val">Move pointer to orbit</span>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-item">
+              <strong>5+ Years</strong>
+              <span>Production Shipped</span>
+            </div>
+            <div class="telemetry-item">
+              <strong>60&ndash;72+ FPS</strong>
+              <span>Mobile &amp; VR Targets</span>
+            </div>
+            <div class="telemetry-item">
+              <strong>Mobile &bull; PC &bull; XR</strong>
+              <span>iOS, Android, Quest, HoloLens</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipped Titles & Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">01 // PORTFOLIO &amp; SHIPPED BUILDS</span>
+            <h2 class="section-title">Shipped Titles &amp; Game Projects</h2>
+          </div>
+          <p class="section-subtitle">
+            Commercial mobile releases, standalone VR training simulations, industrial AR twins, multiplayer metaverses, and core gameplay prototypes.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="shipped" role="tab" aria-selected="false">Shipped &amp; Production</button>
+          <button type="button" class="filter-btn" data-filter="xr" role="tab" aria-selected="false">XR, AI &amp; Multiplayer</button>
+          <button type="button" class="filter-btn" data-filter="prototype" role="tab" aria-selected="false">Personal Game Prototypes</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically from structured resume data in script.js for maintainability & modal inspection -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">02 // CAREER TIMELINE</span>
+            <h2 class="section-title">Work Experience</h2>
+          </div>
+          <p class="section-subtitle">
+            5+ years of progressive engineering leadership across mobile gaming, enterprise XR, digital twins, and multiplayer virtual worlds.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- Role 1 -->
+          <article class="timeline-card">
+            <div class="timeline-marker"></div>
+            <div class="timeline-head">
+              <div>
+                <span class="role-period">June 2025 &ndash; Present</span>
+                <h3>Senior Engineer &ndash; Unity / AR Developer</h3>
+                <p class="company">Litmus7 Systems Consulting Pvt. Ltd.</p>
+              </div>
+              <div class="role-tags">
+                <span>ARKit / ARCore</span>
+                <span>URP</span>
+                <span>SOLID C#</span>
+              </div>
+            </div>
+            <ul class="timeline-list">
+              <li>Developing a Virtual Try-On POC for jewellery and footwear using ARKit/ARCore and real-time 3D rendering.</li>
+              <li>Architecting a scalable Unity C# codebase with OOP and SOLID patterns for modular try-on experiences across iOS and Android.</li>
+              <li>Optimizing rendering pipeline and GPU performance for mobile AR targets using URP and draw-call reduction techniques.</li>
+            </ul>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="timeline-card">
+            <div class="timeline-marker"></div>
+            <div class="timeline-head">
+              <div>
+                <span class="role-period">August 2023 &ndash; June 2025</span>
+                <h3>Lead Unity Developer</h3>
+                <p class="company">XR Horizon Pvt. Ltd.</p>
+              </div>
+              <div class="role-tags">
+                <span>Unity 3D &amp; Unreal</span>
+                <span>Meta Quest 2/3/3S</span>
+                <span>CI/CD &amp; Stores</span>
+              </div>
+            </div>
+
+            <div class="subproject-grid">
+              <div class="subproject">
+                <h4>K Run &ndash; Endless Runner Game (Android) <span class="status-pill">Play Store</span></h4>
+                <ul>
+                  <li>Designed and shipped a complete mobile endless runner game from scratch using Unity 3D for Android (Google Play Store).</li>
+                  <li>Implemented leaderboard system, in-game reward logic, and Firebase backend for user data persistence.</li>
+                  <li>Optimized game performance with object pooling, LOD, and efficient C# memory management to sustain 60 FPS on mid-range devices.</li>
+                </ul>
+              </div>
+
+              <div class="subproject">
+                <h4>VR Training Modules &ndash; Oil Rig &amp; Education (Unity + Unreal)</h4>
+                <ul>
+                  <li>Built gamified, curriculum-based VR simulations for Meta Quest 2/3/3S with IK animation systems, voice assistance, and performance scoring.</li>
+                  <li>Optimized VR scene rendering (draw calls, LOD, baked lighting) to maintain 72+ FPS on standalone headsets.</li>
+                </ul>
+              </div>
+
+              <div class="subproject">
+                <h4>PBD AR &ndash; 3D Model Showcase App (iOS + Android) <span class="status-pill">App Store &amp; Play Store</span></h4>
+                <ul>
+                  <li>Built cross-platform AR product viewer using ARKit/ARCore via AR Foundation, architected AWS S3 REST API asset streaming, and led GitHub CI/CD, TestFlight, App Store, and Play Store releases.</li>
+                </ul>
+              </div>
+
+              <div class="subproject">
+                <h4>INARA &ndash; AI Fashion Show &amp; IOT AR Monitoring App</h4>
+                <ul>
+                  <li>Engineered real-time full-body pose estimation and avatar rigging pipeline using Unity Barracuda and Intel RealSense; built industrial AR telemetry overlays via MQTT/REST APIs and Node.js/AWS.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="timeline-card">
+            <div class="timeline-marker"></div>
+            <div class="timeline-head">
+              <div>
+                <span class="role-period">March 2023 &ndash; August 2023</span>
+                <h3>AR/VR Developer</h3>
+                <p class="company">Fingent Global Solutions</p>
+              </div>
+              <div class="role-tags">
+                <span>PC VR / HDRP</span>
+                <span>SenseGloves</span>
+                <span>Meta Quest 2</span>
+              </div>
+            </div>
+            <ul class="timeline-list">
+              <li>Developed a PC VR medical training application featuring HDRP rendering, SenseGloves haptic feedback, and procedural gameplay/guidance systems.</li>
+              <li>Built a secure enterprise VR collaboration metaverse on Meta Quest 2 with customizable avatar systems and spatial audio.</li>
+            </ul>
+          </article>
+
+          <!-- Role 4 -->
+          <article class="timeline-card">
+            <div class="timeline-marker"></div>
+            <div class="timeline-head">
+              <div>
+                <span class="role-period">April 2022 &ndash; March 2023</span>
+                <h3>Junior Unity Engineer</h3>
+                <p class="company">Sinergia Media Labs</p>
+              </div>
+              <div class="role-tags">
+                <span>HoloLens 2 / MRTK</span>
+                <span>Photon PUN2</span>
+                <span>Barracuda / TFLite</span>
+              </div>
+            </div>
+            <ul class="timeline-list">
+              <li>Created a cross-platform multiplayer Training Metaverse (HoloLens 2, Quest 2, iOS, Android) using Photon PUN2, Photon Voice, and MRTK.</li>
+              <li>Built an interactive AI Avatar system using Unity Barracuda and TensorFlow Lite with real-time speech-to-text and text-to-speech.</li>
+              <li>Developed a HoloLens 2 Digital Twin with real-time IoT remote control, prototyped a Windows LiDAR point-cloud tracking simulation, and built AR Gram (ARKit/ARCore, Firebase, Xcode).</li>
+            </ul>
+          </article>
+
+          <!-- Role 5 -->
+          <article class="timeline-card">
+            <div class="timeline-marker"></div>
+            <div class="timeline-head">
+              <div>
+                <span class="role-period">November 2020 &ndash; March 2022</span>
+                <h3>Unity Developer</h3>
+                <p class="company">Daynext Studios</p>
+              </div>
+              <div class="role-tags">
+                <span>Photon Networking</span>
+                <span>Agora SDK</span>
+                <span>Ready Player Me</span>
+              </div>
+            </div>
+            <ul class="timeline-list">
+              <li>Developed Daynext Live and AXYZ Metaverse &mdash; real-time multiplayer 3D virtual spaces with Photon networking, Agora voice/video, and Ready Player Me avatars.</li>
+              <li>Implemented multiplayer lobby systems, matchmaking, room management, and RPC-based game state synchronization.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">03 // TECHNICAL STACK</span>
+            <h2 class="section-title">Technical Skills Matrix</h2>
+          </div>
+          <p class="section-subtitle">
+            Engine architecture, gameplay systems, memory-conscious C#, rendering pipelines, multiplayer networking, and XR hardware targets.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">01</span>
+              <h3>Languages</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill pill-accent">C# (Advanced)</span>
+              <span class="pill">C++</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">Python</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">02</span>
+              <h3>OOP / Architecture</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill pill-accent">SOLID Principles</span>
+              <span class="pill">Observer</span>
+              <span class="pill">State</span>
+              <span class="pill">Factory</span>
+              <span class="pill">Singleton</span>
+              <span class="pill">Command</span>
+              <span class="pill">MVC / MVP</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">03</span>
+              <h3>Data Structures &amp; Memory</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill">Lists</span>
+              <span class="pill">Dictionaries</span>
+              <span class="pill">Queues</span>
+              <span class="pill">Stacks</span>
+              <span class="pill">Generics</span>
+              <span class="pill">IEnumerable</span>
+              <span class="pill pill-accent">Stack vs. Heap Management</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">04</span>
+              <h3>Unity Core</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill pill-accent">Unity 3D</span>
+              <span class="pill">MonoBehaviour Lifecycle</span>
+              <span class="pill">ScriptableObjects</span>
+              <span class="pill">Addressables</span>
+              <span class="pill">Coroutines</span>
+              <span class="pill">C# Job System</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">05</span>
+              <h3>Gameplay Systems</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill">Character Controllers</span>
+              <span class="pill">2D/3D Physics</span>
+              <span class="pill">IK Animation</span>
+              <span class="pill">FSM AI</span>
+              <span class="pill">NavMesh</span>
+              <span class="pill">Raycast &amp; Touch Input</span>
+              <span class="pill">Event Systems</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">06</span>
+              <h3>Rendering &amp; Optimization</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill pill-accent">URP / HDRP</span>
+              <span class="pill">Shader Graph</span>
+              <span class="pill">Custom Shaders</span>
+              <span class="pill">LOD</span>
+              <span class="pill">Draw Call Batching</span>
+              <span class="pill">Profiler &amp; Memory Profiler</span>
+              <span class="pill">Object Pooling</span>
+              <span class="pill">GC Minimization</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">07</span>
+              <h3>Multiplayer &amp; Backend</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill pill-accent">Photon Engine (PUN2, Fusion)</span>
+              <span class="pill">Agora SDK</span>
+              <span class="pill">Photon Voice</span>
+              <span class="pill">RPC &amp; Matchmaking</span>
+              <span class="pill">REST APIs</span>
+              <span class="pill">Firebase (Auth, Firestore, Storage)</span>
+              <span class="pill">AWS</span>
+              <span class="pill">Node.js</span>
+              <span class="pill">MQTT</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">08</span>
+              <h3>Platforms &amp; Tools</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill">Android</span>
+              <span class="pill">iOS</span>
+              <span class="pill">PC</span>
+              <span class="pill pill-accent">Meta Quest (VR)</span>
+              <span class="pill">HoloLens 2</span>
+              <span class="pill">Apple Vision Pro</span>
+              <span class="pill">Pico Neo</span>
+              <span class="pill">Git (GitHub)</span>
+              <span class="pill">CI/CD</span>
+              <span class="pill">Xcode</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">09</span>
+              <h3>AI / ML in Unity</h3>
+            </div>
+            <div class="skill-pills">
+              <span class="pill pill-accent">Unity Barracuda</span>
+              <span class="pill">TensorFlow Lite</span>
+              <span class="pill">Speech APIs (STT / TTS)</span>
+              <span class="pill">Intel RealSense Integration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Engineering Focus -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">04 // CREDENTIALS &amp; ARCHITECTURE</span>
+            <h2 class="section-title">Education &amp; Engineering Focus</h2>
+          </div>
+        </div>
+
+        <div class="edu-grid">
+          <div class="edu-card">
+            <span class="role-period">2013 &ndash; 2017</span>
+            <h3>B.Tech &ndash; Electrical &amp; Electronics Engineering</h3>
+            <p class="company">Ilahia College of Engineering &amp; Technology, Muvattupuzha</p>
+            <p class="edu-note">
+              Engineering foundation in systems thinking, embedded hardware interfacing, signal processing, and mathematics &mdash; directly applied to IoT digital twins, haptics, and real-time 3D simulation.
+            </p>
+          </div>
+
+          <div class="edu-card focus-card">
+            <span class="role-period">PRODUCTION STANDARDS</span>
+            <h3>How I Ship Reliable 60&ndash;72+ FPS Builds</h3>
+            <ul class="timeline-list">
+              <li><strong>Zero-Spike Memory Discipline:</strong> Object pooling, struct/value-type awareness (stack vs. heap), and Profiler-driven GC minimization.</li>
+              <li><strong>Modular C# Architecture:</strong> ScriptableObject-driven data pipelines, SOLID patterns (Observer, State, Factory, Command), and MVC/MVP separation.</li>
+              <li><strong>End-to-End Release Ownership:</strong> GitHub CI/CD, TestFlight, Apple App Store, Google Play Store, and standalone Quest deployment.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <span class="section-kicker">05 // LET'S BUILD</span>
+            <h2>Ready to ship your next Game or XR experience?</h2>
+            <p>
+              Open to Senior Game Developer, Unity Engineer, and XR Technical Lead opportunities across mobile, PC, VR, and AR.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a href="mailto:akhilmmani2011@gmail.com" class="contact-tile">
+              <span class="tile-label">Email</span>
+              <strong>akhilmmani2011@gmail.com</strong>
+            </a>
+            <a href="tel:+919895173106" class="contact-tile">
+              <span class="tile-label">Phone</span>
+              <strong>+91 98951 73106</strong>
+            </a>
+            <a href="https://linkedin.com/in/akhilmmani" target="_blank" rel="noopener noreferrer" class="contact-tile">
+              <span class="tile-label">LinkedIn</span>
+              <strong>linkedin.com/in/akhilmmani</strong>
+            </a>
+            <div class="contact-tile">
+              <span class="tile-label">Location</span>
+              <strong>Kochi, Kerala, India</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="current-year">2026</span> Akhil M Mani &bull; Game &amp; Unity XR Developer</span>
+      <span class="footer-mono">akhilmmani95.github.io</span>
+    </div>
+  </footer>
+
+  <!-- Project Inspector Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
+      <div class="modal-meta" id="modal-meta"></div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-section">
+        <h4>Key Systems &amp; Engineering Highlights</h4>
+        <ul id="modal-highlights"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Tech Stack &amp; Platforms</h4>
+        <div class="skill-pills" id="modal-tags"></div>
+      </div>
+      <div class="modal-links" id="modal-links"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification for copy action -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
